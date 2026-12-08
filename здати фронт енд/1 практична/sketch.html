@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>ЛР 1 — Ескіз та опис проєкту «Книга рецептів»</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; color: #222; line-height: 1.5; }
+    .wireframe { border: 2px solid #333; padding: 15px; background: #fafafa; }
+    .box { border: 1px dashed #666; padding: 12px; margin-bottom: 12px; background: #fff; }
+    .row { display: flex; gap: 12px; }
+    .col { flex: 1; }
+    h1, h2, h3 { margin-top: 0; }
+    .tag { display: inline-block; background: #eee; padding: 2px 8px; font-size: 12px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Лабораторна робота №1: Кулінарний сайт «Книга рецептів»</h1>
+
+  <h2>1. Опис проєкту та вимог</h2>
+  <ul>
+    <li><strong>Типи матеріалів:</strong> текстові рецепти (інгредієнти, кроки), фотографії готових страв, відео-інструкції приготування.</li>
+    <li><strong>Взаємодія з користувачем:</strong> реєстрація та вхід у профіль, додавання власних рецептів через форму, завантаження фото страви (на сайт) та експорт рецепта (з сайту), коментарі й оцінки під стравами.</li>
+    <li><strong>Динамічний контент:</strong> блок «Рецепт дня» (змінюється залежно від часу доби/сезону), живий пошук і фільтрація за категоріями без перезавантаження.</li>
+    <li><strong>Керування для адміністратора:</strong> окремий розділ модерації нових рецептів, видалення некоректних коментарів та керування списками користувачів.</li>
+  </ul>
+
+  <h2>2. Ескіз (Wireframe) головної сторінки</h2>
+  <div class="wireframe">
+    <div class="box">
+      <span class="tag">HEADER</span>
+      <strong>Логотип «Книга рецептів»</strong> | Меню: Головна • Каталог • Додати рецепт • Про проєкт | [Вхід / Реєстрація]
+    </div>
+
+    <div class="box">
+      <span class="tag">HERO + ДИНАМІЧНИЙ БЛОК</span>
+      <h3>Рецепт дня (динамічно змінюється) + Рядок пошуку</h3>
+      <p>[Фото страви] — Короткий опис, час приготування, кнопка «Переглянути рецепт».</p>
+    </div>
+
+    <div class="row">
+      <div class="box col">
+        <span class="tag">КАРТКА 1</span>
+        <strong>Сніданки</strong><br>
+        [Зображення] + список популярних страв
+      </div>
+      <div class="box col">
+        <span class="tag">КАРТКА 2</span>
+        <strong>Основні страви</strong><br>
+        [Зображення] + список популярних страв
+      </div>
+      <div class="box col">
+        <span class="tag">КАРТКА 3</span>
+        <strong>Десерти</strong><br>
+        [Зображення] + список популярних страв
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="box col">
+        <span class="tag">ВІДЕО-БЛОК</span>
+        <strong>Відео-порада від шефа</strong><br>
+        [Відеоплеєр / прев'ю відео]
+      </div>
+      <div class="box col">
+        <span class="tag">ІНТЕРАКТИВ</span>
+        <strong>Останні коментарі та швидкий відгук</strong><br>
+        [Форма коментаря + список відгуків]
+      </div>
+    </div>
+
+    <div class="box">
+      <span class="tag">FOOTER</span>
+      Контакти • Таблиця калорійності • Вхід для адміністратора • © 2026 Книга рецептів
+    </div>
+  </div>
+</body>
+</html>

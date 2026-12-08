@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Книга рецептів — Додати рецепт</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="top-header" class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">Книга рецептів</a>
+      <nav aria-label="Головна навігація" class="main-nav">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">Головна</a></li>
+          <li class="nav-item"><a href="recipes.html" class="nav-link">Каталог рецептів</a></li>
+          <li class="nav-item"><a href="add-recipe.html" class="nav-link active" aria-current="page">Додати рецепт</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" role="main">
+    <section class="page-intro">
+      <h1>Додати новий рецепт</h1>
+      <p>Заповніть форму нижче, щоб запропонувати свій рецепт до книги.</p>
+    </section>
+
+    <section class="form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Форма рецепта</h2>
+      <form class="recipe-form" action="#" method="post">
+        <div class="form-row">
+          <label for="recipe-title">Назва страви:</label>
+          <input type="text" id="recipe-title" name="recipeTitle" placeholder="Наприклад, Домашні сирники" required>
+        </div>
+
+        <div class="form-row">
+          <label for="recipe-category">Категорія:</label>
+          <select id="recipe-category" name="recipeCategory">
+            <option value="breakfast">Сніданки</option>
+            <option value="soups">Перші страви</option>
+            <option value="mains">Основні страви</option>
+            <option value="desserts">Десерти</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="cooking-time">Час приготування (хв):</label>
+          <input type="number" id="cooking-time" name="cookingTime" min="1" max="600" value="25">
+        </div>
+
+        <div class="form-row">
+          <label for="recipe-steps">Інгредієнти та кроки приготування:</label>
+          <textarea id="recipe-steps" name="recipeSteps" rows="5" placeholder="Вкажіть інгредієнти та послідовність дій..."></textarea>
+        </div>
+
+        <div class="form-row checkbox-row">
+          <input type="checkbox" id="publish-agree" name="publishAgree">
+          <label for="publish-agree">Підтверджую коректність заповнених даних</label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Надіслати рецепт</button>
+          <button type="reset" class="btn-secondary">Очистити форму</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer" role="contentinfo">
+    <p>© 2026 «Книга рецептів» — навчальний проєкт з вебтехнологій.</p>
+  </footer>
+</body>
+</html>

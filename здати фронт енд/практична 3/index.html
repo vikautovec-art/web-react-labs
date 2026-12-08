@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР 3 — Вхід у «Книгу рецептів»</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 480px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background-color: #fdf8f2;
+      color: #2b2118;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid #ead7c3;
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .row {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 11px;
+      border: 1px solid #bfa68e;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    button {
+      background-color: #c2410c;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    #messageBox {
+      display: none;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    .note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #6b5647;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>Авторизація кулінара</h1>
+    <form id="loginForm">
+      <div class="row">
+        <label for="loginField">Логін:</label>
+        <input type="text" id="loginField" name="login" placeholder="chef_user">
+      </div>
+
+      <div class="row">
+        <label for="passwordField">Пароль:</label>
+        <input type="password" id="passwordField" name="password" placeholder="cook2026">
+      </div>
+
+      <button type="submit">Увійти</button>
+    </form>
+
+    <div id="messageBox" role="status" aria-live="polite"></div>
+
+    <p class="note">Тестові дані: логін <strong>chef_user</strong>, пароль <strong>cook2026</strong>.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

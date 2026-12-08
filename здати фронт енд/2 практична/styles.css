@@ -1,0 +1,291 @@
+/* Базовий box model для всіх елементів (селектор атрибута + універсальний) */
+[class] {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  color: #2b2118;
+  background-color: #fdf8f2;
+}
+
+/* Селектор ідентифікатора (#top-header) */
+#top-header {
+  background-color: #ffffff;
+  border-bottom: 2px solid #e6ccb2;
+  padding: 12px 20px;
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.brand-logo {
+  float: left;
+  font-size: 20px;
+  font-weight: bold;
+  color: #9a3412;
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+.main-nav {
+  float: right;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  float: left;
+  margin-left: 16px;
+}
+
+/* Комбінатор нащадка (.nav-item .nav-link) та псевдокласи (:hover, :focus-visible) */
+.nav-item .nav-link {
+  display: block;
+  padding: 8px 12px;
+  color: #432818;
+  text-decoration: none;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.nav-item .nav-link:hover,
+.nav-item .nav-link:focus-visible {
+  background-color: #ffedd5;
+  border-color: #fdba74;
+  outline: none;
+}
+
+.nav-link.active {
+  background-color: #ea580c;
+  color: #ffffff;
+}
+
+/* Основний контейнер із вирівнюванням через box model */
+.container {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+/* Псевдоелемент (::before) для декоративного акценту заголовків */
+h1::before {
+  content: "• ";
+  color: #ea580c;
+}
+
+.hero-section {
+  background-color: #ffffff;
+  border: 1px solid #ead7c3;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.hero-text {
+  float: left;
+  width: 62%;
+  padding-right: 16px;
+}
+
+.hero-media {
+  float: right;
+  width: 34%;
+  text-align: center;
+}
+
+.badge-label {
+  display: inline-block;
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  margin-right: 10px;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: #c2410c;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #9a3412;
+}
+
+.btn-secondary {
+  background-color: #f3e8dc;
+  color: #2b2118;
+  border-color: #d6c2ad;
+}
+
+/* Списки та елементи з різним позиціонуванням */
+.lists-section {
+  margin-bottom: 24px;
+}
+
+.list-card {
+  width: 48%;
+  background-color: #ffffff;
+  border: 1px solid #ead7c3;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.float-left-box {
+  float: left;
+}
+
+.float-right-box {
+  float: right;
+}
+
+.clear-floats {
+  clear: both;
+}
+
+.gallery-section,
+.table-section,
+.form-section,
+.info-section,
+.page-intro,
+.cta-box {
+  background-color: #ffffff;
+  border: 1px solid #ead7c3;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.imagemap-wrapper {
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.graphic-item {
+  border: 1px solid #e6ccb2;
+  border-radius: 8px;
+  margin-right: 12px;
+  margin-bottom: 12px;
+  vertical-align: middle;
+}
+
+/* Фіксована/липка примітка з позиціонуванням */
+.sticky-note {
+  position: sticky;
+  bottom: 14px;
+  background-color: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+/* Таблиця */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.recipes-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.recipes-table th,
+.recipes-table td {
+  border: 1px solid #d6c2ad;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.recipes-table thead {
+  background-color: #ffedd5;
+}
+
+/* Форма та поля вводу */
+.form-row {
+  margin-bottom: 16px;
+}
+
+.form-row label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.form-row input[type="text"],
+.form-row input[type="number"],
+.form-row select,
+.form-row textarea {
+  width: 100%;
+  max-width: 520px;
+  padding: 10px 12px;
+  border: 1px solid #bfa68e;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.checkbox-row label {
+  display: inline;
+  font-weight: normal;
+  margin-left: 6px;
+}
+
+/* Футер */
+#site-footer {
+  text-align: center;
+  padding: 18px 20px;
+  color: #5c4738;
+  border-top: 1px solid #e6ccb2;
+  background-color: #ffffff;
+}
+
+/* Адаптивність для менших екранів */
+@media (max-width: 720px) {
+  .brand-logo,
+  .main-nav,
+  .nav-item,
+  .hero-text,
+  .hero-media,
+  .float-left-box,
+  .float-right-box {
+    float: none;
+    width: 100%;
+    margin-left: 0;
+    padding-right: 0;
+  }
+
+  .nav-list {
+    margin-top: 10px;
+  }
+
+  .list-card {
+    margin-bottom: 14px;
+  }
+}

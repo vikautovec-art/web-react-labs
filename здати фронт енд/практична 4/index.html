@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР 4 — React та AJAX («Книга рецептів»)</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 720px;
+      margin: 30px auto;
+      padding: 0 16px;
+      background-color: #fdf8f2;
+      color: #2b2118;
+    }
+    .box {
+      background: #ffffff;
+      border: 1px solid #ead7c3;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    select, button {
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    select {
+      border: 1px solid #bfa68e;
+    }
+    button {
+      background-color: #c2410c;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+    .btn-error {
+      background-color: #7f1d1d;
+    }
+    .loader {
+      padding: 12px;
+      background-color: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      color: #92400e;
+      margin-top: 14px;
+    }
+    .error-msg {
+      padding: 12px;
+      background-color: #fee2e2;
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      color: #991b1b;
+      margin-top: 14px;
+    }
+    .recipe-card {
+      border: 1px solid #e6ccb2;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 12px;
+      background-color: #fffaf5;
+    }
+    .recipe-card h3 {
+      margin: 0 0 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Окремий React-компонент картки страви
+    function RecipeItem({ meal }) {
+      return (
+        <div className="recipe-card">
+          <h3>{meal.strMeal}</h3>
+          <p><strong>Категорія:</strong> {meal.strCategory} | <strong>Кухня:</strong> {meal.strArea}</p>
+          <p>{meal.strInstructions ? meal.strInstructions.slice(0, 180) + "..." : "Опис страви завантажено з API."}</p>
+        </div>
+      );
+    }
+
+    // Головний React-компонент віджета з AJAX-запитом
+    function RecipeFinderWidget() {
+      const [ingredient, setIngredient] = useState("chicken");
+      const [recipes, setRecipes] = useState([]);
+      const [isLoading, setIsLoading] = useState(false);
+      const [error, setError] = useState("");
+
+      async function loadRecipes(customUrl) {
+        if (isLoading) return; // Блокуємо повторний запит під час завантаження
+
+        setIsLoading(true);
+        setError("");
+
+        const url = customUrl || `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(ingredient)}`;
+
+        try {
+          const response = await fetch(url);
+          if (!response.ok) {
+            throw new Error(`Помилка сервера: код ${response.status}`);
+          }
+          const data = await response.json();
+          if (!data.meals) {
+            setRecipes([]);
+            setError("За цим запитом страв не знайдено.");
+          } else {
+            setRecipes(data.meals.slice(0, 4));
+          }
+        } catch (err) {
+          setRecipes([]);
+          setError("Не вдалося завантажити дані з зовнішнього сервера (" + err.message + ").");
+        } finally {
+          setIsLoading(false);
+        }
+      }
+
+      useEffect(() => {
+        loadRecipes();
+      }, []);
+
+      return (
+        <div>
+          <div className="box">
+            <h1>Каталог страв із зовнішнього API (React + AJAX)</h1>
+            <p>Оберіть інгредієнт, щоб виконати асинхронний запит (fetch) до бази рецептів.</p>
+
+            <div className="controls">
+              <select
+                value={ingredient}
+                onChange={(e) => setIngredient(e.target.value)}
+                disabled={isLoading}
+              >
+                <option value="chicken">Курка (Chicken)</option>
+                <option value="beef">Яловичина (Beef)</option>
+                <option value="pasta">Паста (Pasta)</option>
+                <option value="chocolate">Шоколад (Chocolate)</option>
+              </select>
+
+              <button onClick={() => loadRecipes()} disabled={isLoading}>
+                {isLoading ? "Завантаження..." : "Отримати рецепти"}
+              </button>
+
+              <button
+                className="btn-error"
+                onClick={() => loadRecipes("https://www.themealdb.com/api/json/v1/1/wrong-endpoint-test")}
+                disabled={isLoading}
+              >
+                Перевірити помилку сервера
+              </button>
+            </div>
+
+            {isLoading && (
+              <div className="loader" role="status">
+                Виконується AJAX-запит до сервера, інтерфейс тимчасово заблоковано...
+              </div>
+            )}
+
+            {error && (
+              <div className="error-msg" role="alert">
+                {error}
+              </div>
+            )}
+          </div>
+
+          <div className="box">
+            <h2>Отримані рецепти ({recipes.length})</h2>
+            {recipes.length === 0 && !isLoading && !error && (
+              <p>Натисніть «Отримати рецепти», щоб завантажити список.</p>
+            )}
+            {recipes.map((meal) => (
+              <RecipeItem key={meal.idMeal} meal={meal} />
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<RecipeFinderWidget />);
+  </script>
+</body>
+</html>

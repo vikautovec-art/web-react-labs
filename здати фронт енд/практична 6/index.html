@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР 6 — REST API та роутинг у React («Книга рецептів»)</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 780px;
+      margin: 28px auto;
+      padding: 0 16px;
+      background-color: #fdf8f2;
+      color: #2b2118;
+      line-height: 1.5;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #ead7c3;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .nav-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    button {
+      padding: 9px 15px;
+      border-radius: 6px;
+      background-color: #c2410c;
+      color: #ffffff;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button.active-route {
+      background-color: #432818;
+    }
+    button:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+    .recipe-row {
+      border-bottom: 1px solid #ead7c3;
+      padding: 10px 0;
+    }
+    .recipe-row:last-child {
+      border-bottom: none;
+    }
+    .html-chunk {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background-color: #fffaf5;
+      border: 1px solid #e6ccb2;
+    }
+    .status-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background-color: #fef3c7;
+      color: #78350f;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const API_BASE = "http://localhost:3001";
+
+    function RecipesRoute() {
+      const [recipes, setRecipes] = useState([]);
+      const [statusText, setStatusText] = useState("");
+      const [loading, setLoading] = useState(false);
+      const [error, setError] = useState("");
+
+      async function fetchJsonRecipes() {
+        setLoading(true);
+        setError("");
+        try {
+          const res = await fetch(`${API_BASE}/api/recipes`);
+          if (!res.ok) throw new Error("Помилка запиту до /api/recipes");
+          const data = await res.json();
+          setRecipes(data.items || []);
+        } catch (err) {
+          setError(err.message + ". Переконайся, що запущено node api-server.js");
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      async function fetchStatusText() {
+        setLoading(true);
+        setError("");
+        try {
+          const res = await fetch(`${API_BASE}/api/status-text`);
+          if (!res.ok) throw new Error("Помилка запиту до /api/status-text");
+          const text = await res.text();
+          setStatusText(text);
+        } catch (err) {
+          setError(err.message);
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      useEffect(() => {
+        fetchJsonRecipes();
+      }, []);
+
+      return (
+        <div className="card">
+          <h2>Маршрут #/recipes — Рецепти (JSON) та статус (TEXT)</h2>
+          <div className="nav-bar">
+            <button onClick={fetchJsonRecipes} disabled={loading}>
+              Оновити список рецептів (JSON)
+            </button>
+            <button onClick={fetchStatusText} disabled={loading}>
+              Перевірити статус API (TEXT)
+            </button>
+          </div>
+
+          {statusText && <div className="status-box">{statusText}</div>}
+          {error && <div className="status-box">{error}</div>}
+
+          <div style={{ marginTop: "14px" }}>
+            {recipes.map((r) => (
+              <div className="recipe-row" key={r.id}>
+                <strong>{r.title}</strong> — {r.time} хв, {r.kcal} ккал / 100 г
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function CommentsRoute() {
+      const [offset, setOffset] = useState(0);
+      const [htmlChunks, setHtmlChunks] = useState([]);
+      const [loading, setLoading] = useState(false);
+      const [error, setError] = useState("");
+
+      async function loadMoreCommentsHtml() {
+        setLoading(true);
+        setError("");
+        try {
+          const res = await fetch(`${API_BASE}/api/comments-html?offset=${offset}`);
+          if (!res.ok) throw new Error("Помилка запиту до /api/comments-html");
+          const htmlFragment = await res.text();
+          setHtmlChunks((prev) => [...prev, htmlFragment]);
+          setOffset((prev) => prev + 2);
+        } catch (err) {
+          setError(err.message + ". Переконайся, що запущено node api-server.js");
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      useEffect(() => {
+        loadMoreCommentsHtml();
+      }, []);
+
+      return (
+        <div className="card">
+          <h2>Маршрут #/comments — Коментарі порціями через AJAX (HTML-фрагмент)</h2>
+          <p>Сервер повертає готовий шматок HTML-розмітки з новими коментарями.</p>
+          <button onClick={loadMoreCommentsHtml} disabled={loading}>
+            {loading ? "Завантаження..." : "Завантажити ще коментарі"}
+          </button>
+
+          {error && <div className="status-box">{error}</div>}
+
+          {htmlChunks.map((fragment, idx) => (
+            <div
+              key={idx}
+              className="html-chunk"
+              dangerouslySetInnerHTML={{ __html: fragment }}
+            />
+          ))}
+        </div>
+      );
+    }
+
+    function AboutApiRoute() {
+      return (
+        <div className="card">
+          <h2>Маршрут #/about — Про REST API «Книги рецептів»</h2>
+          <p>Реалізовано три ендпоїнти:</p>
+          <ul>
+            <li><code>GET /api/recipes</code> — повертає список страв у форматі JSON.</li>
+            <li><code>GET /api/comments-html?offset=...</code> — повертає готовий HTML-фрагмент коментарів.</li>
+            <li><code>GET /api/status-text</code> — повертає текстовий стан роботи сервісу.</li>
+          </ul>
+        </div>
+      );
+    }
+
+    function App() {
+      const [route, setRoute] = useState(() => window.location.hash || "#/recipes");
+
+      useEffect(() => {
+        function handleHashChange() {
+          setRoute(window.location.hash || "#/recipes");
+        }
+        window.addEventListener("hashchange", handleHashChange);
+        return () => window.removeEventListener("hashchange", handleHashChange);
+      }, []);
+
+      function navigate(nextHash) {
+        window.location.hash = nextHash;
+        setRoute(nextHash);
+      }
+
+      return (
+        <div>
+          <div className="card">
+            <h1>«Книга рецептів» — REST API та React-роутинг (ЛР 6)</h1>
+            <div className="nav-bar">
+              <button
+                className={route === "#/recipes" ? "active-route" : ""}
+                onClick={() => navigate("#/recipes")}
+              >
+                Рецепти (#/recipes)
+              </button>
+              <button
+                className={route === "#/comments" ? "active-route" : ""}
+                onClick={() => navigate("#/comments")}
+              >
+                Коментарі (#/comments)
+              </button>
+              <button
+                className={route === "#/about" ? "active-route" : ""}
+                onClick={() => navigate("#/about")}
+              >
+                Про API (#/about)
+              </button>
+            </div>
+          </div>
+
+          {route === "#/comments" ? (
+            <CommentsRoute />
+          ) : route === "#/about" ? (
+            <AboutApiRoute />
+          ) : (
+            <RecipesRoute />
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>

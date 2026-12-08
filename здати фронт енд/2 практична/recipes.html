@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Книга рецептів — Каталог страв</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="top-header" class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">Книга рецептів</a>
+      <nav aria-label="Головна навігація" class="main-nav">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">Головна</a></li>
+          <li class="nav-item"><a href="recipes.html" class="nav-link active" aria-current="page">Каталог рецептів</a></li>
+          <li class="nav-item"><a href="add-recipe.html" class="nav-link">Додати рецепт</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" role="main">
+    <section class="page-intro">
+      <h1>Каталог рецептів</h1>
+      <p>Оберіть страву з таблиці або перейдіть до додавання власного рецепта.</p>
+    </section>
+
+    <section class="table-section" aria-labelledby="recipes-table-title">
+      <h2 id="recipes-table-title">Популярні страви</h2>
+      <div class="table-wrap">
+        <table class="recipes-table">
+          <caption>Основні страви, час приготування та приблизна калорійність на 100 г</caption>
+          <thead>
+            <tr>
+              <th scope="col">Назва страви</th>
+              <th scope="col">Категорія</th>
+              <th scope="col">Час (хв)</th>
+              <th scope="col">Ккал / 100 г</th>
+              <th scope="col">Складність</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Вівсянка з ягодами</td>
+              <td>Сніданки</td>
+              <td>10</td>
+              <td>115</td>
+              <td>Легка</td>
+            </tr>
+            <tr>
+              <td>Крем-суп із гарбуза</td>
+              <td>Перші страви</td>
+              <td>35</td>
+              <td>82</td>
+              <td>Середня</td>
+            </tr>
+            <tr>
+              <td>Запечена курка з травами</td>
+              <td>Основні страви</td>
+              <td>50</td>
+              <td>165</td>
+              <td>Легка</td>
+            </tr>
+            <tr>
+              <td>Шоколадне брауні</td>
+              <td>Десерти</td>
+              <td>40</td>
+              <td>390</td>
+              <td>Середня</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <p>Хочете поділитися своїм рецептом?</p>
+      <a href="add-recipe.html" class="btn-primary">Відкрити форму додавання</a>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer" role="contentinfo">
+    <p>© 2026 «Книга рецептів» — навчальний проєкт з вебтехнологій.</p>
+  </footer>
+</body>
+</html>
